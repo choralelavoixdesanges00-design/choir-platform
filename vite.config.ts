@@ -9,9 +9,7 @@ export default defineConfig({
     TanStackRouterVite(), 
     tailwindcss(), 
     react({
-      fastRefresh: {
-        exclude: [/node_modules/],
-      },
+      exclude: [/node_modules/],
     })
   ],
   resolve: {
