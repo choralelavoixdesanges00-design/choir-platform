@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
+import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 
 // We use createLazyFileRoute for code splitting
 export const Route = createLazyFileRoute('/admin/members')({
@@ -57,6 +58,7 @@ const GROUP_OPTIONS = [
 
 function MemberRegistry() {
   const navigate = useNavigate()
+  const { confirm, Dialog } = useConfirmDialog()
   
   // ALL hooks must be called unconditionally at the top level (React Rules of Hooks)
   const [members, setMembers] = useState<Member[]>([])
@@ -150,11 +152,21 @@ function MemberRegistry() {
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (window.confirm(`Permanent Action: Are you sure you want to remove ${name}?`)) {
-      const { error } = await supabase.from('members').delete().eq('id', id)
-      if (error) toast.error(error.message)
-      else { toast.success(`${name} removed`); fetchMembers(); }
-    }
+    confirm({
+      title: 'Delete Member',
+      description: `Permanent action: Are you sure you want to remove ${name}?`,
+      confirmText: 'Delete',
+      cancelText: 'Cancel',
+      variant: 'danger',
+      onConfirm: async () => {
+        const { error } = await supabase.from('members').delete().eq('id', id)
+        if (error) toast.error(error.message)
+        else {
+          toast.success(`${name} removed`)
+          fetchMembers()
+        }
+      },
+    })
   }
 
   const toggleGroup = (groupId: string) => {
@@ -184,9 +196,20 @@ function MemberRegistry() {
   const handleOpenModal = (member?: Member) => {
     if (member) {
       setEditingId(member.id)
+      const writableMemberData: MemberFormData = {
+        first_name: member.first_name,
+        last_name: member.last_name,
+        email: member.email,
+        role: member.role || '',
+        member_group: Array.isArray(member.member_group) ? member.member_group : [member.member_group || 'member'],
+        voice_part: member.voice_part || 'Soprano',
+        rank: member.rank ?? 10,
+        is_committee: !!member.is_committee,
+        image_url: member.image_url || '',
+        status: member.status || 'active',
+      }
       setFormData({ 
-        ...member,
-        member_group: Array.isArray(member.member_group) ? member.member_group : [member.member_group || 'member']
+        ...writableMemberData,
       })
     } else {
       setEditingId(null)
@@ -198,9 +221,21 @@ function MemberRegistry() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    const payload: MemberFormData = {
+      first_name: formData.first_name,
+      last_name: formData.last_name,
+      email: formData.email,
+      role: formData.role,
+      member_group: formData.member_group,
+      voice_part: formData.voice_part,
+      rank: formData.rank,
+      is_committee: formData.is_committee,
+      image_url: formData.image_url,
+      status: formData.status,
+    }
     const { error } = editingId 
-      ? await supabase.from('members').update(formData).eq('id', editingId)
-      : await supabase.from('members').insert([formData])
+      ? await supabase.from('members').update(payload).eq('id', editingId)
+      : await supabase.from('members').insert([payload])
 
     if (error) toast.error(error.message)
     else {
@@ -394,6 +429,8 @@ function MemberRegistry() {
           </div>
         </div>
       )}
+
+      <Dialog />
     </div>
   )
 }

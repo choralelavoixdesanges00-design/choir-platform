@@ -7,6 +7,7 @@ import {
   CheckCircle2, AlertCircle, UploadCloud
 } from 'lucide-react'
 import { Button } from "@/components/ui/button"
+import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 
 export const Route = createFileRoute('/admin/library')({
   component: MusicLibrary,
@@ -20,6 +21,8 @@ export interface RepertoirePiece {
   pdf_url: string;
   formats: string[];
 }
+
+const LIBRARY_CATEGORIES = ['Classical', 'Hymn', 'Mass', 'Traditional']
 
 function MusicLibrary() {
   const [songs, setSongs] = useState<RepertoirePiece[]>([])
@@ -40,6 +43,7 @@ function MusicLibrary() {
     pdf_url: '',
     formats: ['PDF'] as string[]
   })
+  const { confirm, Dialog } = useConfirmDialog()
 
   useEffect(() => {
     fetchRepertoire()
@@ -128,15 +132,22 @@ function MusicLibrary() {
   }
 
   const handleDelete = async (id: string, title: string) => {
-    if (confirm(`Delete "${title}"?`)) {
-      const { error } = await supabase.from('repertoire').delete().eq('id', id)
-      if (error) {
-        setMessage({ type: 'error', text: 'Delete failed.' })
-      } else {
-        setMessage({ type: 'success', text: 'Score deleted.' })
-        fetchRepertoire()
+    confirm({
+      title: 'Delete Score',
+      description: `Are you sure you want to delete "${title}"? This action cannot be undone.`,
+      confirmText: 'Delete',
+      cancelText: 'Cancel',
+      variant: 'danger',
+      onConfirm: async () => {
+        const { error } = await supabase.from('repertoire').delete().eq('id', id)
+        if (error) {
+          setMessage({ type: 'error', text: 'Delete failed.' })
+        } else {
+          setMessage({ type: 'success', text: 'Score deleted.' })
+          fetchRepertoire()
+        }
       }
-    }
+    })
   }
 
   const filteredSongs = songs.filter(s => 
@@ -242,6 +253,22 @@ function MusicLibrary() {
                 className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-primary/20 transition-all font-semibold"
               />
 
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold uppercase text-slate-400 ml-1">Category</label>
+                <select
+                  required
+                  value={formData.category}
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                  className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-primary/20 transition-all font-semibold"
+                >
+                  {LIBRARY_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               {/* 4. Real File Upload Logic */}
               <div className="space-y-2">
                 <label className="text-[10px] font-bold uppercase text-slate-400 ml-1">Select PDF File</label>
@@ -271,6 +298,8 @@ function MusicLibrary() {
           </div>
         </div>
       )}
+
+      <Dialog />
     </div>
   )
 }

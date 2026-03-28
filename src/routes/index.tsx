@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { supabase } from '@/lib/supabase'
 import { 
   CalendarDays, Library, Users, Music, 
-  Camera, Megaphone, Loader2, Pin, ArrowRight, MapPin, Clock, ChevronLeft, ChevronRight
+  Camera, Megaphone, Loader2, Pin, ArrowRight, MapPin, Clock, ChevronLeft, ChevronRight, Youtube, PlayCircle
 } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { 
@@ -14,6 +14,8 @@ import {
 export const Route = createFileRoute('/')({
   component: HomePage,
 })
+
+const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@choralelavoixdesangeshuye'
 
 function HomePage() {
   const [announcements, setAnnouncements] = useState<any[]>([])
@@ -108,7 +110,55 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 3. Public News & Announcements Section */}
+      {/* 3. YouTube Attraction Section */}
+      <section className="py-16 md:py-20 border-t border-slate-100 bg-blue-50/40">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="rounded-[2.5rem] border border-blue-100 bg-white overflow-hidden shadow-xl shadow-blue-100/40">
+            <div className="grid lg:grid-cols-2">
+              <div className="p-8 md:p-12 space-y-6">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-[#0081ff] text-[10px] font-black uppercase tracking-widest">
+                  <Youtube className="h-3.5 w-3.5" />
+                  Watch On YouTube
+                </div>
+
+                <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight tracking-tight">
+                  Follow Our Choir Performances
+                </h2>
+
+                <p className="text-slate-600 text-base leading-relaxed font-medium max-w-xl">
+                  Discover live performances, rehearsal highlights, and community moments from Chorale La Voix Des Anges. Subscribe to never miss upcoming releases.
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Button asChild className="h-12 rounded-xl bg-[#0081ff] hover:bg-blue-600 text-white font-bold shadow-lg shadow-blue-200">
+                    <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+                      <PlayCircle className="h-4 w-4 mr-2" /> Visit Channel
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" className="h-12 rounded-xl border-blue-200 text-[#0081ff] hover:bg-blue-50 font-bold">
+                    <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+                      <Youtube className="h-4 w-4 mr-2" /> Subscribe
+                    </a>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="relative min-h-65 lg:min-h-full bg-linear-to-br from-[#0081ff] to-blue-800 flex items-center justify-center p-10">
+                <div className="absolute inset-0 opacity-15 bg-[radial-gradient(circle_at_top_right,white_0%,transparent_45%)]" />
+                <div className="relative text-center text-white space-y-3">
+                  <div className="mx-auto size-20 rounded-3xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                    <Youtube className="h-10 w-10" />
+                  </div>
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-100">Chorale La Voix Des Anges</p>
+                  <p className="text-sm font-semibold text-white/90">Music . Discipline . Love . Excellence</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Public News & Announcements Section */}
       <section className="py-16 md:py-20 bg-white border-t border-slate-100">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-10">
@@ -183,7 +233,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 4. Upcoming Events - Card Based Design (Synced with Events Page) */}
+      {/* 5. Upcoming Events - Card Based Design (Synced with Events Page) */}
       <section className="border-t border-slate-200 bg-slate-50 py-16 md:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
@@ -309,6 +359,43 @@ function HomePage() {
               </Button>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* 6. Choir Identity Section */}
+      <section className="border-t border-slate-100 bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="rounded-[2.5rem] border border-slate-100 bg-linear-to-br from-white to-blue-50/40 p-8 md:p-12 shadow-xl shadow-slate-200/30">
+            <div className="grid gap-10 lg:grid-cols-3 items-start">
+              <div className="lg:col-span-2 space-y-5">
+                <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#0081ff]">Who We Are</p>
+                <h2 className="text-2xl md:text-4xl font-black text-slate-900 leading-tight tracking-tight">
+                  We are a faith-rooted student choir committed to musical discipline, spiritual integrity, and service through sacred and choral music.
+                </h2>
+                <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl font-medium">
+                  We unite voices, cultivate character, and build excellence through worship and rigorous musical growth.
+                </p>
+                <blockquote className="text-lg md:text-2xl font-black text-slate-800 leading-snug tracking-tight pt-2">
+                  "One voice in faith. One standard of excellence."
+                </blockquote>
+              </div>
+
+              <div className="space-y-3">
+                <div className="rounded-2xl border border-blue-100 bg-white p-4">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-[#0081ff]">Musical Discipline</p>
+                  <p className="text-sm text-slate-600 font-medium mt-1">Building excellence through music theory, vocal training, and consistent rehearsal.</p>
+                </div>
+                <div className="rounded-2xl border border-blue-100 bg-white p-4">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-[#0081ff]">Spiritual Integrity</p>
+                  <p className="text-sm text-slate-600 font-medium mt-1">Singing with purpose, humility, and devotion.</p>
+                </div>
+                <div className="rounded-2xl border border-blue-100 bg-white p-4">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-[#0081ff]">Student Talent</p>
+                  <p className="text-sm text-slate-600 font-medium mt-1">Nurturing young talent into confident and responsible leaders.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

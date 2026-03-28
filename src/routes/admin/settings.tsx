@@ -1,15 +1,14 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
 import { requirePermission } from '@/lib/routeGuards'
 import { 
   Shield, Globe, Bell, 
-  Save, UserPlus, Key, 
-  Database, Loader2, Edit2, Check, X
+  Save, Key, 
+  Database, Loader2
 } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
-import type { UserRole } from '@/lib/rbac'
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const Route = createFileRoute('/admin/settings')({
@@ -21,8 +20,6 @@ function SiteSettings() {
   const [loading, setLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
   const [admins, setAdmins] = useState<any[]>([])
-  const [editingRoleId, setEditingRoleId] = useState<string | null>(null)
-  const [editingRole, setEditingRole] = useState<UserRole>('admin')
   const [config, setConfig] = useState({
     choir_name: '',
     institution: '',
@@ -78,28 +75,6 @@ function SiteSettings() {
 
     if (error) toast.error("Failed to toggle mode")
     else toast.info(`Maintenance mode ${newVal ? 'ENABLED' : 'DISABLED'}`)
-  }
-
-  // 4. Update user role in Supabase auth metadata
-  const handleUpdateRole = async (userId: string, newRole: UserRole) => {
-    try {
-      const { error } = await supabase.auth.admin.updateUserById(userId, {
-        user_metadata: { role: newRole }
-      })
-      
-      if (error) {
-        toast.error("Failed to update role: " + error.message)
-      } else {
-        // Update local state
-        setAdmins(admins.map(admin => 
-          admin.id === userId ? { ...admin, role: newRole } : admin
-        ))
-        setEditingRoleId(null)
-        toast.success(`Role updated to ${newRole}`)
-      }
-    } catch (err) {
-      toast.error("Error updating role")
-    }
   }
 
   if (loading) return <div className="py-20 text-center"><Loader2 className="animate-spin mx-auto text-blue-500" /></div>
@@ -197,16 +172,13 @@ function SiteSettings() {
         </div>
       </section>
 
-      {/* 3. Admin User Management & Role Assignment */}
+      {/* 3. Authenticated Admin Directory */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between px-1">
+        <div className="flex items-center px-1">
           <div className="flex items-center gap-2">
             <Shield className="h-4 w-4 text-slate-400" />
-            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">Role Management</h2>
+            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">Authenticated Admin Directory</h2>
           </div>
-          <Link to="/admin/members" className="text-xs font-bold text-[#0081ff] flex items-center gap-1 hover:underline">
-            <UserPlus className="h-3 w-3" /> Assign New Admin
-          </Link>
         </div>
         <div className="bg-white border border-slate-200 rounded-4xl overflow-hidden shadow-sm">
           <table className="w-full text-left">
@@ -214,7 +186,6 @@ function SiteSettings() {
               <tr>
                 <th className="px-6 py-4 text-[10px] font-bold uppercase text-slate-400 tracking-widest">Identity</th>
                 <th className="px-6 py-4 text-[10px] font-bold uppercase text-slate-400 tracking-widest">Portal Role</th>
-                <th className="px-6 py-4 text-[10px] font-bold uppercase text-slate-400 text-right tracking-widest">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
@@ -232,49 +203,9 @@ function SiteSettings() {
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    {editingRoleId === admin.id ? (
-                      <select 
-                        value={editingRole}
-                        onChange={(e) => setEditingRole(e.target.value as UserRole)}
-                        className="text-[10px] font-bold px-2 py-1 bg-blue-50 border border-blue-200 text-slate-600 rounded uppercase"
-                      >
-                        <option value="admin">Admin</option>
-                      </select>
-                    ) : (
-                      <span className="text-[10px] font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded uppercase">
-                        {admin.role || 'Admin'}
-                      </span>
-                    )}
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <div className="flex items-center justify-end gap-2">
-                      {editingRoleId === admin.id ? (
-                        <>
-                          <button
-                            onClick={() => handleUpdateRole(admin.id, editingRole)}
-                            className="p-1 rounded hover:bg-green-50 text-green-600"
-                          >
-                            <Check className="h-4 w-4" />
-                          </button>
-                          <button
-                            onClick={() => setEditingRoleId(null)}
-                            className="p-1 rounded hover:bg-red-50 text-red-600"
-                          >
-                            <X className="h-4 w-4" />
-                          </button>
-                        </>
-                      ) : (
-                        <button
-                          onClick={() => {
-                            setEditingRoleId(admin.id)
-                            setEditingRole(admin.role || 'admin')
-                          }}
-                          className="p-1 rounded hover:bg-blue-50 text-slate-400 hover:text-[#0081ff]"
-                        >
-                          <Edit2 className="h-4 w-4" />
-                        </button>
-                      )}
-                    </div>
+                    <span className="text-[10px] font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded uppercase">
+                      {admin.role || 'admin'}
+                    </span>
                   </td>
                 </tr>
               ))}
@@ -282,22 +213,10 @@ function SiteSettings() {
           </table>
         </div>
         
-        {/* Role Descriptions */}
+        {/* Auth note */}
         <div className="bg-blue-50 border border-blue-200 rounded-4xl p-6 space-y-4">
-          <div className="grid md:grid-cols-3 gap-4">
-            <div className="space-y-2">
-              <p className="text-xs font-bold uppercase text-blue-900 tracking-widest">Secretary</p>
-              <p className="text-xs text-blue-800">Can publish news, add photos, add members, take attendance, and make reports.</p>
-            </div>
-            <div className="space-y-2">
-              <p className="text-xs font-bold uppercase text-blue-900 tracking-widest">Director</p>
-              <p className="text-xs text-blue-800">All secretary permissions plus manage events and delete content.</p>
-            </div>
-            <div className="space-y-2">
-              <p className="text-xs font-bold uppercase text-blue-900 tracking-widest">Admin</p>
-              <p className="text-xs text-blue-800">Full access to all features including settings and role management.</p>
-            </div>
-          </div>
+          <p className="text-xs font-bold uppercase text-blue-900 tracking-widest">Supabase Auth-Only Access</p>
+          <p className="text-xs text-blue-800">This panel uses authenticated Supabase sessions for access checks. User metadata edits are intentionally not performed from the browser client.</p>
         </div>
       </section>
     </div>

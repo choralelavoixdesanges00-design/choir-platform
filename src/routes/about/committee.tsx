@@ -103,6 +103,10 @@ function CommitteePage() {
 
 function LeaderCard({ leader, featured = false }: { leader: any, featured?: boolean }) {
   const fullName = `${leader.first_name || ''} ${leader.last_name || ''}`
+  const email = (leader.email || '').trim()
+  const gmailComposeUrl = email
+    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`
+    : ''
 
   return (
     <div className={`group overflow-hidden border border-slate-100 hover:border-blue-200 hover:shadow-3xl transition-all duration-700 rounded-[3rem] ${featured ? 'bg-white' : 'bg-slate-50/50'}`}>
@@ -132,12 +136,27 @@ function LeaderCard({ leader, featured = false }: { leader: any, featured?: bool
           <p className="text-sm text-slate-400 leading-relaxed font-medium">
             Dedicated voice, currently steering the mission of the choir as the {leader.role || 'Officer'}.
           </p>
-          <div className="pt-8 border-t border-slate-100 flex items-center gap-5 text-slate-300 group-hover:text-[#0081ff] transition-all">
-             <div className="size-10 rounded-2xl bg-slate-50 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
+          {email ? (
+            <a
+              href={gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pt-8 border-t border-slate-100 flex items-center gap-5 text-slate-500 hover:text-[#0081ff] transition-all"
+              title={`Compose email to ${fullName}`}
+            >
+              <div className="size-10 rounded-2xl bg-slate-50 flex items-center justify-center hover:bg-blue-50 transition-colors">
                 <Mail className="h-5 w-5" />
-             </div>
-             <span className="text-[10px] font-black uppercase tracking-[0.2em]">Contact Office</span>
-          </div>
+              </div>
+              <span className="text-[10px] font-black uppercase tracking-[0.2em]">Contact Office</span>
+            </a>
+          ) : (
+            <div className="pt-8 border-t border-slate-100 flex items-center gap-5 text-slate-300">
+              <div className="size-10 rounded-2xl bg-slate-50 flex items-center justify-center transition-colors">
+                <Mail className="h-5 w-5" />
+              </div>
+              <span className="text-[10px] font-black uppercase tracking-[0.2em]">No Contact Email</span>
+            </div>
+          )}
         </div>
       </div>
     </div>
