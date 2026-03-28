@@ -108,7 +108,7 @@ function RepertoirePage() {
         <Table>
           <TableHeader className="bg-slate-50/50">
             <TableRow className="hover:bg-transparent border-b border-slate-100">
-              <TableHead className="w-[450px] font-bold text-slate-400 uppercase text-[10px] tracking-widest pl-10 py-6">Composition Details</TableHead>
+              <TableHead className="w-112.5 font-bold text-slate-400 uppercase text-[10px] tracking-widest pl-10 py-6">Composition Details</TableHead>
               <TableHead className="font-bold text-slate-400 uppercase text-[10px] tracking-widest">Category</TableHead>
               <TableHead className="text-right font-bold text-slate-400 uppercase text-[10px] tracking-widest pr-10">Access Score</TableHead>
             </TableRow>

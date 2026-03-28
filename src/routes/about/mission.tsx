@@ -35,7 +35,7 @@ function MissionVisionPage() {
       <div className="grid gap-16 lg:grid-cols-2 items-start">
         {/* Mission Section */}
         <div className="p-12 rounded-[3rem] bg-white border border-slate-50 shadow-sm hover:shadow-2xl hover:border-blue-50 transition-all duration-700 space-y-8">
-          <div className="inline-flex size-16 items-center justify-center rounded-[1.5rem] bg-blue-50 text-[#0081ff]">
+          <div className="inline-flex size-16 items-center justify-center rounded-3xl bg-blue-50 text-[#0081ff]">
             <Target className="h-8 w-8" />
           </div>
           <div className="space-y-4">
@@ -58,7 +58,7 @@ function MissionVisionPage() {
 
         {/* Vision Section */}
         <div className="p-12 rounded-[3rem] bg-slate-50/50 border border-slate-100 hover:shadow-2xl hover:bg-white hover:border-blue-50 transition-all duration-700 space-y-8">
-          <div className="inline-flex size-16 items-center justify-center rounded-[1.5rem] bg-amber-50 text-amber-600">
+          <div className="inline-flex size-16 items-center justify-center rounded-3xl bg-amber-50 text-amber-600">
             <Eye className="h-8 w-8" />
           </div>
           <div className="space-y-4">

@@ -80,7 +80,7 @@ function HistoryPage() {
       </div>
 
       {/* Vertical Timeline System */}
-      <div className="relative space-y-24 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-[2px] before:bg-gradient-to-b before:from-transparent before:via-slate-100 before:to-transparent">
+      <div className="relative space-y-24 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-slate-100 before:to-transparent">
         
         {timelineEvents.map((event, _index) => (
           <div key={event.year} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">

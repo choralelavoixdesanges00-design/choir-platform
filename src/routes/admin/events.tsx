@@ -114,7 +114,7 @@ function AdminEvents() {
           <h2 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2 px-2">
             <Calendar className="size-3" /> Upcoming Engagements
           </h2>
-          <div className="bg-white border border-slate-100 rounded-[2rem] overflow-hidden shadow-sm">
+          <div className="bg-white border border-slate-100 rounded-4xl overflow-hidden shadow-sm">
             <table className="w-full text-left">
               <thead className="bg-slate-50/50 border-b border-slate-50 text-[10px] font-black uppercase text-slate-400">
                 <tr>

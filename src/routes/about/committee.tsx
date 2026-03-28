@@ -84,7 +84,7 @@ function CommitteePage() {
         <div className="absolute top-0 right-0 size-96 bg-[#0081ff]/20 blur-[120px] rounded-full -mr-20 -mt-20" />
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
           <div className="flex items-center gap-8">
-            <div className="size-20 rounded-[2rem] bg-white/10 flex items-center justify-center border border-white/10 backdrop-blur-md">
+            <div className="size-20 rounded-4xl bg-white/10 flex items-center justify-center border border-white/10 backdrop-blur-md">
               <Award className="h-10 w-10 text-[#0081ff]" />
             </div>
             <div>
@@ -111,7 +111,7 @@ function LeaderCard({ leader, featured = false }: { leader: any, featured?: bool
   return (
     <div className={`group overflow-hidden border border-slate-100 hover:border-blue-200 hover:shadow-3xl transition-all duration-700 rounded-[3rem] ${featured ? 'bg-white' : 'bg-slate-50/50'}`}>
       <div className={`flex flex-col ${featured ? 'md:flex-row' : ''}`}>
-        <div className={`${featured ? 'md:w-[45%]' : 'w-full'} aspect-[4/5] bg-slate-100 relative overflow-hidden`}>
+        <div className={`${featured ? 'md:w-[45%]' : 'w-full'} aspect-4/5 bg-slate-100 relative overflow-hidden`}>
           {leader.image_url ? (
             <img src={leader.image_url} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt={fullName} />
           ) : (

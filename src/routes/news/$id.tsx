@@ -63,7 +63,7 @@ function SingleAnnouncementPage() {
 
         {/* 2. Taller Image (Contained within 7xl like the Navbar) */}
         {post.image_url && (
-          <div className="w-full h-[400px] md:h-[600px] rounded-[3rem] overflow-hidden shadow-2xl shadow-slate-200 border border-slate-50 mb-12">
+          <div className="w-full h-100 md:h-150 rounded-[3rem] overflow-hidden shadow-2xl shadow-slate-200 border border-slate-50 mb-12">
             <img 
               src={post.image_url} 
               className="w-full h-full object-cover" 

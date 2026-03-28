@@ -264,7 +264,7 @@ function HomePage() {
                     <Card className="group border-none shadow-2xl bg-white overflow-hidden hover:shadow-2xl hover:shadow-primary/10 transition-shadow duration-500">
                       <div className="flex flex-col md:flex-row">
                         {/* Date Block */}
-                        <div className="md:w-40 bg-gradient-to-br from-slate-50 to-slate-100 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-slate-100 group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-primary/80 group-hover:text-white transition-all duration-500">
+                        <div className="md:w-40 bg-linear-to-br from-slate-50 to-slate-100 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-slate-100 group-hover:bg-linear-to-br group-hover:from-primary group-hover:to-primary/80 group-hover:text-white transition-all duration-500">
                           <span className="text-[10px] font-black uppercase tracking-widest opacity-60 group-hover:opacity-90 transition-opacity">
                             {new Date(event.date).toLocaleDateString('en-GB', { month: 'short' })}
                           </span>
@@ -278,7 +278,7 @@ function HomePage() {
 
                         <div className="flex-1 p-8 space-y-4">
                           <div className="animate-fadeIn">
-                            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-primary to-primary/80 text-white shadow-lg shadow-primary/25">
+                            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-linear-to-r from-primary to-primary/80 text-white shadow-lg shadow-primary/25">
                               {event.type || 'Event'}
                             </span>
                           </div>

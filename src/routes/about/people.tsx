@@ -118,7 +118,7 @@ function PeopleGallery() {
                 <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
                   {displayMembers.map((person) => (
                     <div key={person.id} className="group flex flex-col items-center text-center">
-                      <div className="aspect-[3/4] w-full rounded-[2.5rem] bg-slate-100 border border-slate-100 overflow-hidden relative shadow-sm group-hover:shadow-3xl transition-all duration-700">
+                      <div className="aspect-3/4 w-full rounded-[2.5rem] bg-slate-100 border border-slate-100 overflow-hidden relative shadow-sm group-hover:shadow-3xl transition-all duration-700">
                         {person.image_url ? (
                           <img 
                             src={person.image_url} 
@@ -177,7 +177,7 @@ function PeopleGallery() {
           {filteredPeople.map((person) => (
             <div key={person.id} className="group flex flex-col items-center text-center">
               
-              <div className="aspect-[3/4] w-full rounded-[2.5rem] bg-slate-100 border border-slate-100 overflow-hidden relative shadow-sm group-hover:shadow-3xl transition-all duration-700">
+              <div className="aspect-3/4 w-full rounded-[2.5rem] bg-slate-100 border border-slate-100 overflow-hidden relative shadow-sm group-hover:shadow-3xl transition-all duration-700">
                 {person.image_url ? (
                   <img 
                     src={person.image_url} 
