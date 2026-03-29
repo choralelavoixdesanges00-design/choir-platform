@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { supabase } from '@/lib/supabase'
 import { 
   CalendarDays, Library, Users, Music, 
-  Camera, Megaphone, Loader2, Pin, ArrowRight, MapPin, Clock, ChevronLeft, ChevronRight, Youtube, PlayCircle
+  Camera, Megaphone, Loader2, Pin, ArrowRight, MapPin, Clock, ChevronLeft, ChevronRight, Youtube, PlayCircle, Instagram
 } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { 
@@ -110,15 +110,14 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 3. YouTube Attraction Section */}
+      {/* 3. YouTube & Social Media Attraction Section */}
       <section className="py-16 md:py-20 border-t border-slate-100 bg-blue-50/40">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="rounded-[2.5rem] border border-blue-100 bg-white overflow-hidden shadow-xl shadow-blue-100/40">
             <div className="grid lg:grid-cols-2">
               <div className="p-8 md:p-12 space-y-6">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-[#0081ff] text-[10px] font-black uppercase tracking-widest">
-                  <Youtube className="h-3.5 w-3.5" />
-                  Watch On YouTube
+                  Watch On YouTube & Instagram
                 </div>
 
                 <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight tracking-tight">
@@ -140,6 +139,20 @@ function HomePage() {
                       <Youtube className="h-4 w-4 mr-2" /> Subscribe
                     </a>
                   </Button>
+                </div>
+
+                <div className="pt-4 border-t border-slate-100">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Social Media</p>
+                  <div className="flex gap-3">
+                    <a 
+                      href="https://www.instagram.com/choralelavoixdesangesrphuye"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-3 rounded-lg bg-pink-50 border border-pink-200 text-pink-600 hover:bg-pink-100 hover:border-pink-300 transition-all font-bold text-xs uppercase tracking-wider flex items-center gap-2"
+                    >
+                      <Instagram className="h-4 w-4" /> Instagram
+                    </a>
+                  </div>
                 </div>
               </div>
 

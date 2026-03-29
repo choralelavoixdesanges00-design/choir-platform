@@ -25,9 +25,11 @@ export default function Footer() {
             <p className="text-sm leading-relaxed text-slate-500 max-w-xs">
               Lifting spirits through sacred music at RP Huye College. A community dedicated to musical excellence and liturgical service.
             </p>
-            <div className="flex gap-3 mt-2">
+            <div className="flex flex-col gap-2 mt-4">
+              <p className="text-xs font-black uppercase tracking-widest text-slate-400">Social Media</p>
+              <div className="flex gap-3">
                 <a 
-                    href="http://www.youtube.com/@choralelavoixdesangeshuye" // Replace with your actual link
+                    href="http://www.youtube.com/@choralelavoixdesangeshuye"
                     target="_blank" 
                     className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-400 hover:text-red-600 hover:bg-red-50 hover:border-red-100 transition-all"
                     title="Follow us on YouTube"
@@ -35,13 +37,14 @@ export default function Footer() {
                 <Youtube className="h-4 w-4" />
                 </a>
                 <a 
-                    href="https://www.instagram.com/choralelavoixdesangesrphuye" // Your IG handle
+                    href="https://www.instagram.com/choralelavoixdesangesrphuye"
                     target="_blank" 
                     className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-400 hover:text-pink-600 hover:bg-pink-50 hover:border-pink-100 transition-all"
                     title="Follow us on Instagram"
                 >
                 <Instagram className="h-4 w-4" />
                 </a>
+              </div>
             </div>
           </div>
 
