@@ -24,6 +24,7 @@ function JoinPage() {
   // --- FUNCTIONALITY: STATE MANAGEMENT ---
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [photoFile, setPhotoFile] = useState<File | null>(null)
   const [formData, setFormData] = useState({
     first_name: '',
     last_name: '',
@@ -37,14 +38,36 @@ function JoinPage() {
     setLoading(true)
 
     try {
+      let photoUrl = null
+
+      // Upload photo if provided
+      if (photoFile) {
+        const fileExt = photoFile.name.split('.').pop()
+        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${fileExt}`
+        const filePath = `applicants/${fileName}`
+
+        const { error: uploadError } = await supabase.storage
+          .from('MEMBER-PHOTOS')
+          .upload(filePath, photoFile)
+
+        if (uploadError) throw uploadError
+
+        const { data: { publicUrl } } = supabase.storage
+          .from('MEMBER-PHOTOS')
+          .getPublicUrl(filePath)
+
+        photoUrl = publicUrl
+      }
+
       const { error } = await supabase.from('members').insert([{
         first_name: formData.first_name,
         last_name: formData.last_name,
         email: formData.email,
         voice_part: formData.voice_part === 'not_sure' ? 'Soprano' : formData.voice_part,
-        status: 'pending', // Key for admin confirmation
-        member_group: ['member'], // Initialize as array for your new system
-        role: formData.experience ? `Note: ${formData.experience.substring(0, 50)}...` : ''
+        status: 'pending',
+        member_group: ['member'],
+        role: formData.experience ? `Note: ${formData.experience.substring(0, 50)}...` : '',
+        image_url: photoUrl || ''
       }])
 
       if (error) throw error
@@ -177,6 +200,25 @@ function JoinPage() {
                   onChange={e => setFormData({...formData, experience: e.target.value})}
                   rows={4} 
                 />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="photo">Upload Your Photo</Label>
+                <div className="relative">
+                  <Input 
+                    id="photo" 
+                    type="file" 
+                    accept="image/*" 
+                    onChange={e => setPhotoFile(e.target.files?.[0] || null)}
+                    className="cursor-pointer"
+                  />
+                  {photoFile && (
+                    <p className="text-xs text-emerald-600 font-medium mt-2 flex items-center gap-1">
+                      ✓ {photoFile.name}
+                    </p>
+                  )}
+                </div>
+                <p className="text-xs text-slate-400">Accepted: JPG, PNG, WebP (Max 5MB)</p>
               </div>
 
               <Button disabled={loading} className="w-full h-11 text-base font-medium shadow-lg shadow-primary/10">
